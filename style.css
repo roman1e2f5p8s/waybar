@@ -76,7 +76,7 @@ window#waybar.chromium {
 #cpu,
 #memory,
 #temperature,
-#backlight,
+#custom-brightness,
 #custom-dark-mode,
 #language,
 #bluetooth,
@@ -331,8 +331,7 @@ button:hover {
 
 /* ========================================================= */
 
-/* Backlight styling */
-#backlight {
+#custom-brightness {
     color: @LIGHT_3;
     border-bottom: 2px solid @LIGHT_3;
 }

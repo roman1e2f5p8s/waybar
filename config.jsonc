@@ -1,5 +1,27 @@
 // -*- mode: jsonc -*-
 {
+  // The external monitor's brightness (DDC/CI): F5 darker, F6 brighter, or scroll on it (brightness-setup.sh)
+  "custom/brightness": {
+    "exec": "$HOME/.local/bin/monitor-brightness --json",
+    "return-type": "json",
+    "interval": 60,
+    "signal": 8,
+    "format": "<span size=\"x-large\" rise=\"-1pt\">{icon}</span> {percentage}%",
+    "format-icons": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "on-scroll-up": "$HOME/.local/bin/monitor-brightness up",
+    "on-scroll-down": "$HOME/.local/bin/monitor-brightness down",
+    "tooltip": true
+  },
   "layer": "top",
   "position": "bottom",
   "height": 39,
@@ -23,7 +45,7 @@
     "cpu",
     "memory",
     "temperature",
-    "backlight",
+    "custom/brightness",
     "custom/dark-mode",
     "sway/language"
   ],
@@ -184,21 +206,6 @@
     "hwmon-path": "/sys/class/hwmon/hwmon3/temp1_input",
     // "thermal-zone": 0,
     // "format-critical": "{temperatureC}°C {icon}",
-    "tooltip": false
-  },
-  "backlight": {
-    "format": "<span size=\"x-large\" rise=\"-1pt\">{icon}</span> {percent}%",
-    "format-icons": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-    ],
     "tooltip": false
   },
   // System light/dark mode: click to switch (browsers and GTK apps follow it)
